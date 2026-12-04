@@ -80,6 +80,7 @@
   color: var(--color-muted);
 
   transition: transform var(--transition);
+  pointer-events: none;
 }
 
 .accordion__icon::before,

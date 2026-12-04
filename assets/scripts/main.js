@@ -47,7 +47,6 @@ accordionsElements.forEach((accordion) => {
       const element = event.target;
       const panel = element.getAttribute('aria-controls');
       const isExpanded = element.getAttribute('aria-expanded') === 'true';
-
       const panelElement = document.querySelector(`#${panel}`);
       const parent = panelElement.closest('.accordion__item');
 
@@ -55,10 +54,15 @@ accordionsElements.forEach((accordion) => {
       panelElement.setAttribute('aria-hidden', !isExpanded);
 
       if (mode === 'single') {
-        const accordionItems = accordion.querySelectorAll('accordion__item')
+        const accordionItems = accordion.querySelectorAll('.accordion__item')
+        console.log(accordionItems)
         accordionItems.forEach((item) => {
           const trigger = item.querySelector('*[data-accordion-trigger]');
           const panel = item.querySelector('.accordion__content')
+          trigger.setAttribute('aria-expanded', false);
+          panel.setAttribute('aria-hidden', true);
+          panel.setAttribute('inert','');
+          item.classList.remove('accordion__item--active');
         })
       }
       if (!isExpanded) {
