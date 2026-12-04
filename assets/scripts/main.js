@@ -79,5 +79,26 @@ accordionsElements.forEach((accordion) => {
 
 const testInput = document.querySelector('.input');
 testInput.addEventListener('input', (event) => {
+  const paragraph = document.querySelector('.text__input')
   const value = event.target.value;
+  if (value.length < 8) {
+    paragraph.textContent = "Пароль слишком короткий"
+  } else {
+    paragraph.textContent = ""
+  }
 console.log(value)});
+const password = "123qwery!@#"
+password.split("").forEach((element) => {
+  if(!isNaN(+element)) {
+    return
+  } 
+  if(element.toLowerCase() === element.toUpperCase()) {
+    return
+  }
+  if(element.toLowerCase() === element) {
+    return
+  }
+  if(element.toUpperCase() === element) {
+    return
+  }
+})
