@@ -39,8 +39,9 @@ dialogElements.openButtons.forEach((btn) => {
 const accordionsElements = document.querySelectorAll('.accordion');
 
 accordionsElements.forEach((accordion) => {
+ const mode = accordion.getAttribute('data-accordion-mode') 
+ 
   const triggerButtons = accordion.querySelectorAll('*[data-accordion-trigger]');
-
   triggerButtons.forEach((btn) => {
     btn.addEventListener('click', (event) => {
       const element = event.target;
@@ -53,6 +54,13 @@ accordionsElements.forEach((accordion) => {
       element.setAttribute('aria-expanded', !isExpanded);
       panelElement.setAttribute('aria-hidden', !isExpanded);
 
+      if (mode === 'single') {
+        const accordionItems = accordion.querySelectorAll('accordion__item')
+        accordionItems.forEach((item) => {
+          const trigger = item.querySelector('*[data-accordion-trigger]');
+          const panel = item.querySelector('.accordion__content')
+        })
+      }
       if (!isExpanded) {
         panelElement.removeAttribute('inert')
         parent.classList.add('accordion__item--active')
@@ -64,3 +72,4 @@ accordionsElements.forEach((accordion) => {
   })
 
 })
+
