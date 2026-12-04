@@ -71,6 +71,18 @@ accordionsElements.forEach((accordion) => {
         panelElement.setAttribute("inert", "");
         parent.classList.remove("accordion__item--active");
       }
+<<<<<<< HEAD
     });
   });
 });
+=======
+    })
+  })
+
+})
+
+const testInput = document.querySelector('.input');
+testInput.addEventListener('input', (event) => {
+  const value = event.target.value;
+console.log(value)});
+>>>>>>> 2153becebc987006718ae1de5309714adec61b9f
