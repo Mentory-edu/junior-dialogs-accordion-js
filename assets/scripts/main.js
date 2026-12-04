@@ -77,3 +77,7 @@ accordionsElements.forEach((accordion) => {
 
 })
 
+const testInput = document.querySelector('.input');
+testInput.addEventListener('input', (event) => {
+  const value = event.target.value;
+console.log(value)});
