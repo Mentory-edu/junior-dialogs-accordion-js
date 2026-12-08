@@ -71,15 +71,10 @@ accordionsElements.forEach((accordion) => {
         panelElement.setAttribute("inert", "");
         parent.classList.remove("accordion__item--active");
       }
-<<<<<<< HEAD
+
     });
   });
 });
-=======
-    })
-  })
-
-})
 
 const testInput = document.querySelector('.input');
 testInput.addEventListener('input', (event) => {
@@ -106,4 +101,4 @@ password.split("").forEach((element) => {
     return
   }
 })
->>>>>>> 2153becebc987006718ae1de5309714adec61b9f
+
