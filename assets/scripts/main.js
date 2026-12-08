@@ -101,4 +101,3 @@ password.split("").forEach((element) => {
     return
   }
 })
-

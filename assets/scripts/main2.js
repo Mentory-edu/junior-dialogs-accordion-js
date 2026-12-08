@@ -26,14 +26,41 @@ doc.addEventListener("click", function (event) {
 
 }); 
 function accordionController(event) {
-  const isAccordion = event.target.closest(".accordion") 
-  if (isAccordion) {
+  const accordion = event.target.closest(".accordion") 
+  if (accordion) {
     const trigger = event.target.closest("[data-accordion-trigger]")
     if (trigger) {
-      const item = trigger.closest(".accordion__item")
-      console.log(item)
-      item.classList.add("accordion__item--active")
+      const isExpanded = trigger.getAttribute("aria-expanded") === "true";
+      const isSingle = accordion.getAttribute("data-accordion-mode") === "single";
+      const item = trigger.closest(".accordion__item");
+      const panelid = trigger.getAttribute("aria-controls");
+      const panel = item.querySelector(`#${panelid}`);
+      
+      if(isSingle){
+        const accordionItems = accordion.querySelectorAll(".accordion__item");
+        console.log(accordionItems);
+        accordionItems.forEach((item) => {
+          const trigger = item.querySelector("*[data-accordion-trigger]");
+          const panel = item.querySelector(".accordion__content");
+          trigger.setAttribute("aria-expanded", false);
+          panel.setAttribute("aria-hidden", true);
+          panel.setAttribute("inert", "");
+          item.classList.remove("accordion__item--active");
+      });
+      }
+      trigger.setAttribute("aria-expanded", !isExpanded);
+      panel.setAttribute("aria-hidden", isExpanded);
+      if(isExpanded){
+        item.classList.remove("accordion__item--active");
+        panel.setAttribute("inert", "");
+          
+
+      } else {
+        item.classList.add("accordion__item--active");
+        panel.removeAttribute("inert");
+              }
     }
-    
   }
 }
+
+
